@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Гаражи.Москва — калькулятор прибыли</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#17202a;--muted:#66717f;--line:#e4e8ec;--accent:#166548;--soft:#eef5f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:760px;margin:0 auto;padding:32px 16px 48px}header{margin-bottom:20px}.brand{font-weight:750;font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(25px,5vw,36px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}header p{margin:0;color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 12px #17202a06}.controls{display:grid;gap:22px}.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}label{font-weight:550}output{font-size:23px;font-weight:750;white-space:nowrap}input[type=range]{width:100%;height:28px;display:block;margin:8px 0 0;accent-color:var(--accent);cursor:pointer}input:focus-visible,button:focus-visible{outline:3px solid #539d82;outline-offset:3px}.bounds{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.hero{background:var(--soft);border:1px solid #dce9e1;border-radius:14px;padding:20px;margin-top:24px}.hero .value{font-size:clamp(28px,6.6vw,43px);line-height:1.2;font-weight:750;color:var(--accent);letter-spacing:-.04em;overflow-wrap:anywhere}.hero .second{margin-top:16px;padding-top:16px;border-top:1px solid #d4e4da}.small-label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.metric{padding:14px 16px;border:1px solid var(--line);border-radius:12px;min-width:0}.metric strong{display:block;font-size:clamp(17px,3.8vw,23px);line-height:1.25;overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted);margin:18px 0;line-height:1.55}.reset{font:inherit;font-weight:600;background:white;color:var(--ink);border:1px solid #cdd4db;border-radius:10px;width:100%;padding:11px;cursor:pointer}.reset:hover{background:#f5f6f7}@media(max-width:420px){main{padding:20px 10px 32px}.panel{padding:16px}.metric{padding:12px}.field-head{gap:6px}output{font-size:20px}}
+</style>
+</head>
+<body>
+<main><header><div class="brand">Гаражи.Москва</div><h1>Калькулятор прибыли</h1><p>Финансовая модель масштабирования</p></header>
+<section class="panel" aria-label="Калькулятор">
+<div class="controls">
+<div><div class="field-head"><label for="price">Цена за м²</label><output id="priceValue" for="price"></output></div><input id="price" type="range" min="15000" max="70000" step="1000" value="31000"><div class="bounds"><span>15 000 ₽</span><span>70 000 ₽</span></div></div>
+<div><div class="field-head"><label for="margin">Прибыль от цены</label><output id="marginValue" for="margin"></output></div><input id="margin" type="range" min="10" max="60" step="1" value="25"><div class="bounds"><span>10%</span><span>60%</span></div></div>
+<div><div class="field-head"><label for="crews">Количество бригад</label><output id="crewsValue" for="crews"></output></div><input id="crews" type="range" min="1" max="150" step="1" value="4"><div class="bounds"><span>1</span><span>150</span></div></div>
+</div>
+<div class="hero"><span class="small-label">Прибыль в месяц строительного сезона</span><div class="value" id="monthly"></div><div class="second"><span class="small-label">Среднемесячная прибыль за весь год</span><div class="value" id="average"></div></div></div>
+<div class="grid">
+<div class="metric"><span class="small-label">Прибыль за год</span><strong id="annual"></strong></div>
+<div class="metric"><span class="small-label">Выручка за год</span><strong id="revenue"></strong></div>
+<div class="metric"><span class="small-label">Цена гаража</span><strong id="garage"></strong></div>
+<div class="metric"><span class="small-label">Прибыль с гаража</span><strong id="perGarage"></strong></div>
+<div class="metric"><span class="small-label">Гаражей в месяц сезона</span><strong id="unitsMonth"></strong></div>
+<div class="metric"><span class="small-label">Гаражей за год</span><strong id="unitsYear"></strong></div>
+<div class="metric" style="grid-column:1/-1"><span class="small-label">Условная стоимость компании (×4 годовой расчётной прибыли)</span><strong id="valuation"></strong></div>
+</div>
+<p class="note">Допущения: средний гараж — 36 м², монтажный сезон — 9 месяцев, производительность — 3,2 гаража на бригаду в месяц при готовых фундаментах. Объёмы и прибыль прогнозные; дополнительные административные расходы, налоги и реинвестиции не вычитаются. Условная стоимость компании не является рыночной оценкой.</p>
+<button class="reset" id="reset" type="button">Сбросить параметры</button>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
+const rub=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const money=n=>rub.format(n)+' ₽';
+function calculate(price,margin,crews){const garage=price*36,perGarage=garage*margin/100,unitsMonth=crews*3.2,unitsYear=unitsMonth*9,monthly=perGarage*unitsMonth,annual=monthly*9;return {garage,perGarage,unitsMonth,unitsYear,monthly,annual,average:annual/12,revenue:garage*unitsYear,valuation:annual*4};}
+function render(){const p=Number($('price').value),m=Number($('margin').value),c=Number($('crews').value),r=calculate(p,m,c);$('priceValue').textContent=money(p);$('marginValue').textContent=m+'%';$('crewsValue').textContent=num.format(c);for(const id of ['garage','perGarage','monthly','annual','average','revenue','valuation'])$(id).textContent=money(r[id]);$('unitsMonth').textContent=num.format(r.unitsMonth);$('unitsYear').textContent='≈ '+rub.format(r.unitsYear);}
+for(const id of ['price','margin','crews'])$(id).addEventListener('input',render);
+$('reset').addEventListener('click',()=>{$('price').value=31000;$('margin').value=25;$('crews').value=4;render();});render();
+</script>
+</body></html>
