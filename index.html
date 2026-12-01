@@ -13,6 +13,24 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 input[type=range]::-moz-range-track{height:var(--track);background:#d4e4da;border-radius:999px}
 input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);height:var(--thumb);border:2px solid #fff;border-radius:50%;background:var(--accent);box-shadow:0 1px 5px #17202a40}
 @media (pointer:coarse),(max-width:760px){input[type=range]{--thumb:48px;--track:12px;height:60px;margin-top:8px}}input:focus-visible,button:focus-visible{outline:3px solid #539d82;outline-offset:3px}.bounds{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.hero{background:var(--soft);border:1px solid #dce9e1;border-radius:14px;padding:20px;margin-top:24px}.hero .value{font-size:clamp(28px,6.6vw,43px);line-height:1.2;font-weight:750;color:var(--accent);letter-spacing:-.04em;overflow-wrap:anywhere}.hero .second{margin-top:16px;padding-top:16px;border-top:1px solid #d4e4da}.small-label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.metric{padding:14px 16px;border:1px solid var(--line);border-radius:12px;min-width:0}.metric strong{display:block;font-size:clamp(17px,3.8vw,23px);line-height:1.25;overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted);margin:18px 0;line-height:1.55}.reset{font:inherit;font-weight:600;background:white;color:var(--ink);border:1px solid #cdd4db;border-radius:10px;width:100%;padding:11px;cursor:pointer}.reset:hover{background:#f5f6f7}@media(max-width:420px){main{padding:20px 10px 32px}.panel{padding:16px}.metric{padding:12px}.field-head{gap:6px}output{font-size:20px}}
+
+/* AI-UP funnel — isolated from the crew calculator */
+.ai-header{margin:36px 0 16px}
+.ai-header h2{font-size:clamp(24px,5vw,34px);line-height:1.15;letter-spacing:-.035em;margin:8px 0}
+.ai-header p{margin:0;color:var(--muted)}
+.ai-key{background:var(--soft);border:1px solid #dce9e1;border-radius:12px;padding:12px}
+.ai-key output{color:var(--accent)}
+.ai-funnel{display:grid;gap:14px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.ai-subhead{font-size:18px;margin:0;font-weight:700}
+.ai-stage .field-head{font-size:14px}
+.ai-stage strong{font-size:17px}
+.ai-track{height:12px;background:#e8ecef;border-radius:999px;overflow:hidden;margin-top:6px}
+.ai-bar{height:100%;width:0;background:#608c7b;border-radius:999px}
+#ai-bar-deals{background:var(--accent)}
+.ai-cash-title{font-size:18px;margin:24px 0 0}
+.ai-loss{color:#a52a2a!important}
+@media(max-width:420px){.ai-key{padding:10px}.ai-header{margin-top:30px}#aiup-funnel .field-head label{font-size:15px;overflow-wrap:anywhere}}
+
 </style>
 </head>
 <body>
@@ -35,7 +53,41 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);hei
 </div>
 <p class="note">Допущения: средний гараж — 36 м², монтажный сезон — 9 месяцев, производительность — 3,2 гаража на бригаду в месяц при готовых фундаментах. Объёмы и прибыль прогнозные; дополнительные административные расходы, налоги и реинвестиции не вычитаются. Условная стоимость компании не является рыночной оценкой.</p>
 <button class="reset" id="reset" type="button">Сбросить параметры</button>
-</section></main>
+</section>
+
+<header class="ai-header"><div class="brand">AI-UP · Лидогенерация</div><h2>Калькулятор воронки продаж</h2><p>От идентификации и звонка колл-центра до замера, договора и аванса.</p></header>
+<section class="panel" id="aiup-funnel" aria-label="Калькулятор воронки AI-UP">
+<div class="controls">
+<div class="ai-field"><div class="field-head"><label for="ai-contacts">Количество идентификаций</label><output id="ai-contacts-value" for="ai-contacts">1 000</output></div><input id="ai-contacts" type="range" min="100" max="10000" step="100" value="1000"><div class="bounds"><span>100</span><span>10 000</span></div></div>
+<div class="ai-field"><div class="field-head"><label for="ai-cost">Стоимость контакта с прозвоном</label><output id="ai-cost-value" for="ai-cost">80 ₽</output></div><input id="ai-cost" type="range" min="60" max="92" step="1" value="80"><div class="bounds"><span>60 ₽</span><span>92 ₽</span></div></div>
+<div class="ai-field"><div class="field-head"><label for="ai-reach">Дозвон</label><output id="ai-reach-value" for="ai-reach">60%</output></div><input id="ai-reach" type="range" min="0" max="100" step="1" value="60"><div class="bounds"><span>0%</span><span>100%</span></div></div>
+<div class="ai-key"><div class="field-head"><label for="ai-interest">Дозвон → заинтересованность</label><output id="ai-interest-value" for="ai-interest">10%</output></div><input id="ai-interest" type="range" min="0" max="50" step="1" value="10"><div class="bounds"><span>0%</span><span>50%</span></div></div>
+<div class="ai-key"><div class="field-head"><label for="ai-measure">Заинтересованность → состоявшийся замер</label><output id="ai-measure-value" for="ai-measure">30%</output></div><input id="ai-measure" type="range" min="0" max="100" step="1" value="30"><div class="bounds"><span>0%</span><span>100%</span></div></div>
+<div class="ai-field"><div class="field-head"><label for="ai-sale">Замер → договор</label><output id="ai-sale-value" for="ai-sale">60%</output></div><input id="ai-sale" type="range" min="0" max="100" step="1" value="60"><div class="bounds"><span>0%</span><span>100%</span></div></div>
+<div class="ai-field"><div class="field-head"><label for="ai-price">Средняя стоимость договора</label><output id="ai-price-value" for="ai-price">1 200 000 ₽</output></div><input id="ai-price" type="range" min="500000" max="5000000" step="100000" value="1200000"><div class="bounds"><span>500 000 ₽</span><span>5 000 000 ₽</span></div></div>
+<div class="ai-field"><div class="field-head"><label for="ai-margin">Прибыль от цены до привлечения</label><output id="ai-margin-value" for="ai-margin">25%</output></div><input id="ai-margin" type="range" min="10" max="60" step="1" value="25"><div class="bounds"><span>10%</span><span>60%</span></div></div>
+</div>
+<div class="ai-funnel">
+<h3 class="ai-subhead">Воронка: ожидаемые результаты</h3>
+<div class="ai-stage"><div class="field-head"><span>Идентификации</span><strong id="ai-stage-contacts">—</strong></div><div class="ai-track" aria-hidden="true"><div class="ai-bar" id="ai-bar-contacts"></div></div></div>
+<div class="ai-stage"><div class="field-head"><span>Дозвонились</span><strong id="ai-stage-reached">—</strong></div><div class="ai-track" aria-hidden="true"><div class="ai-bar" id="ai-bar-reached"></div></div></div>
+<div class="ai-stage"><div class="field-head"><span>Заинтересованы</span><strong id="ai-stage-leads">—</strong></div><div class="ai-track" aria-hidden="true"><div class="ai-bar" id="ai-bar-leads"></div></div></div>
+<div class="ai-stage"><div class="field-head"><span>Состоялись замеры</span><strong id="ai-stage-visits">—</strong></div><div class="ai-track" aria-hidden="true"><div class="ai-bar" id="ai-bar-visits"></div></div></div>
+<div class="ai-stage"><div class="field-head"><span>Договоры</span><strong id="ai-stage-deals">—</strong></div><div class="ai-track" aria-hidden="true"><div class="ai-bar" id="ai-bar-deals"></div></div></div>
+</div>
+<div class="hero"><span class="small-label">Стоимость привлечения одного заказчика (CAC)</span><div class="value" id="ai-cac">—</div><div class="second"><span class="small-label">Прибыль по выполненным договорам после расходов на AI-UP</span><div class="value" id="ai-net-profit">—</div></div></div>
+<div class="grid"><div class="metric"><span class="small-label">Расходы на AI-UP</span><strong id="ai-budget">—</strong></div>
+<div class="metric"><span class="small-label">Стоимость заинтересованного контакта</span><strong id="ai-leadCost">—</strong></div>
+<div class="metric"><span class="small-label">Стоимость состоявшегося замера</span><strong id="ai-visitCost">—</strong></div>
+<div class="metric"><span class="small-label">Общая конверсия в договор</span><strong id="ai-conversion">—</strong></div></div>
+<h3 class="ai-cash-title">Договоры и поступления</h3>
+<div class="hero"><span class="small-label">Авансы на изготовление (60%)</span><div class="value" id="ai-advance">—</div><div class="second"><span class="small-label">Общая сумма договоров</span><div class="value" id="ai-contracts">—</div></div></div>
+<div class="grid"><div class="metric"><span class="small-label">Перед монтажом (20%)</span><strong id="ai-install">—</strong></div>
+<div class="metric"><span class="small-label">После сдачи (20%)</span><strong id="ai-final">—</strong></div></div>
+<p class="note">Конверсии считаются от предыдущего этапа. Все параметры сценарные, не подтверждённая статистика AI-UP. Дробные результаты — математическое ожидание, а не гарантированное число клиентов. Средняя стоимость договора вводится с учётом возможной скидки; маржа — от этой цены до расходов на привлечение. Суммы относятся к выбранной партии контактов, а не обязательно к одному месяцу. Авансы не являются прибылью. Дополнительные расходы на работу менеджера, выезды, налоги и реинвестиции отдельно не вычитаются. При нулевой конверсии стоимость соответствующего результата не определяется.</p>
+<button class="reset" id="ai-reset" type="button">Сбросить параметры AI-UP</button>
+</section>
+</main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -47,4 +99,47 @@ function render(){const p=Number($('price').value),m=Number($('margin').value),c
 for(const id of ['price','margin','crews'])$(id).addEventListener('input',render);
 $('reset').addEventListener('click',()=>{$('price').value=31000;$('margin').value=25;$('crews').value=4;render();});render();
 </script>
+
+<script>
+(function(){
+'use strict';
+const byId=id=>document.getElementById('ai-'+id);
+const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const currency=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const money=value=>value===null?'—':currency.format(value)+' ₽';
+const defs=[["contacts",1000,"count"],["cost",80,"money"],["reach",60,"percent"],["interest",10,"percent"],["measure",30,"percent"],["sale",60,"percent"],["price",1200000,"money"],["margin",25,"percent"]];
+function model(p){
+const reached=p.contacts*p.reach/100;
+const leads=reached*p.interest/100;
+const visits=leads*p.measure/100;
+const deals=visits*p.sale/100;
+const budget=p.contacts*p.cost;
+const contracts=deals*p.price;
+const ratio=n=>n>0?budget/n:null;
+return {contacts:p.contacts,reached,leads,visits,deals,budget,contracts,cac:ratio(deals),leadCost:ratio(leads),visitCost:ratio(visits),conversion:deals/p.contacts*100,advance:contracts*.6,install:contracts*.2,final:contracts*.2,netProfit:contracts*p.margin/100-budget};
+}
+function renderFunnel(){
+  const p={};
+  for(const [key,initial,kind] of defs){
+    p[key]=Number(byId(key).value);
+    byId(key+'-value').textContent=kind==='money'?money(p[key]):number.format(p[key])+(kind==='percent'?'%':'');
+  }
+  const r=model(p);
+  for(const key of ['contacts','reached','leads','visits','deals']){
+    byId('stage-'+key).textContent=number.format(r[key]);
+    byId('bar-'+key).style.width=Math.min(100,Math.max(0,r[key]/r.contacts*100))+'%';
+  }
+  for(const key of ['budget','leadCost','visitCost','cac','advance','contracts','install','final']){
+    byId(key).textContent=money(r[key]);
+  }
+  byId('conversion').textContent=number.format(r.conversion)+'%';
+  byId('net-profit').textContent=money(r.netProfit);
+  byId('net-profit').classList.toggle('ai-loss',r.netProfit<0);
+}
+for(const [key] of defs)byId(key).addEventListener('input',renderFunnel);
+byId('reset').addEventListener('click',()=>{for(const [key,initial] of defs)byId(key).value=initial;renderFunnel();});
+renderFunnel();
+})();
+</script>
+
 </body></html>
